@@ -66,6 +66,25 @@ static class ChatPatches
 
 		NGUITools.GetChildLabel(__instance.gameObject).multiLine = true;
 	}
+	[HarmonyILManipulator]
+	[HarmonyPatch(typeof(UIInput), nameof(UIInput.UpdateLabel))]
+	static void UpdateLabelIL(ILContext il)
+	{
+		var c = new ILCursor(il);
+		c.GotoNext(MoveType.After,
+			x => x.MatchCallOrCallvirt(() => UILabel.__instance().maxLineCount)
+		);
+		c.Emit(OpCodes.Ldarg_0);
+		c.EmitDelegate(
+			int(int maxLineCount, UIInput @this) =>
+			{
+				if (@this.GetComponent<UIChatInput>())
+				if (!@this.value.Any(c => c == '\n'))
+					return 1;
+				return maxLineCount;
+			}
+		);
+	}
 
 	[HarmonyILManipulator]
 	[HarmonyPatch(typeof(UIChatInput), nameof(UIChatInput.OnSubmit))]
