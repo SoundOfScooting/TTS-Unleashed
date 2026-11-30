@@ -20,8 +20,9 @@ public sealed class Main : BaseUnityPlugin
 
 	internal const string CONFIG_MANAGER_GUID = "com.bepis.bepinex.configurationmanager";
 
-	public static readonly Colour PluginColour = Colour.Purple;
-	public static readonly Colour ErrorColour  = Colour.Red;
+	public static readonly Colour PluginColour  = Colour.Purple;
+	public static readonly Colour ErrorColour   = Colour.Red;
+	public static readonly Colour WarningColour = Colour.Yellow;
 
 	public static Main Instance   { get; private set; }
 	public static Harmony Harmony { get; private set; }

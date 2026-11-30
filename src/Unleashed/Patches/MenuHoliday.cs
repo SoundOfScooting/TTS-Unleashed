@@ -24,7 +24,7 @@ static class MenuHoliday
 					.Start();
 		},
 	};
-	public enum Value
+	enum Value
 	{
 		Default,
 		Thanksgiving,

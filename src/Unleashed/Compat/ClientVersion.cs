@@ -15,7 +15,7 @@ static class ClientVersion
 	{
 		var c = new ILCursor(il);
 		c.GotoNext(MoveType.After,
-			// base.NetView.RPC(RPCTarget.Server, Register, playerName, VersionNumber, SystemInfo.deviceUniqueIdentifier, VRHMD.isVR);
+			// base.NetView.RPC(RPCTarget.Server, Register, playerName, VersionNumber, VRHMD.isVR, PlayerState.MyPlayerFlags);
 			x => x.MatchCall(() => NetworkUI.__instance().VersionNumber)
 		);
 		c.EmitDelegate(
@@ -45,7 +45,7 @@ static class ClientVersion
 		var hostVersion   = Main.Instance.Info.Metadata.Version;
 		if (clientVersion.Major != hostVersion.Major || clientVersion.Minor != hostVersion.Minor)
 		{
-			Chat.SendChat($"{Colour.YellowHex}{registerName} is running incompatible {Main.PluginColour.RGBHex}{Main.PLUGIN_NAME}[-] version V{clientVersion}.");
+			Chat.SendChat($"{Main.WarningColour.Hex}{registerName} is running incompatible {Main.PluginColour.RGBHex}{Main.PLUGIN_NAME}[-] version V{clientVersion}.");
 			return;
 		}
 		// Chat.SendChat($"{Colour.GreenHex}{name} is running compatible {Main.PluginColour.RGBHex}{Main.PLUGIN_NAME}[-] version V{clientVersion}.");
