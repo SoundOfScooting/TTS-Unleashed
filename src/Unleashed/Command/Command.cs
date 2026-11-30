@@ -201,7 +201,7 @@ abstract class Command
 			..(this as Dispatch)?.SubCommands?.SelectMany(x => x.Usages) ?? []
 		];
 		if (usages is [])
-			Log($"No usage found.", Colour.Yellow);
+			Log($"No usage found.", Main.WarningColour);
 		else foreach (var usage in usages)
 			Log($"{usage}");
 	}

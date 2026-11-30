@@ -286,15 +286,17 @@ Best used when 'Help' is bound to `/`.
 
 ### Section [Misc]
 
+`Block Lua Virus` *(default `Block and Clean`)*\
+Host-only: Blocks the "tcejbo gninwapS" and similar Lua viruses before they spread.\
+Set to Block and Clean to also disinfect objects.\
+One of: `BlockAndClean`, `BlockOnly`, `Disabled`\
+Alternatively, consider subscribing to CleanerBlock on the Workshop:\
+CleanerBlock (basic): https://steamcommunity.com/sharedfiles/filedetails/?id=2967684892 \
+DeepCleanerBlock EX: https://steamcommunity.com/sharedfiles/filedetails/?id=3588725959
+
 `Chat BBCode` *(default `true`)*\
 Prevents stripping of BBCode in chat messages *(only for modded recipients)*.\
 For example, you can say `[ff0000]this is a [b]red[/b] message[-]`.
-
-`Intercept Lua Virus` *(default `true`)*\
-**Host-only:** Intercepts the \"tcejbo gninwapS\" Lua virus before it can spread to any other objects.\
-**NOTE:** This does not actually disinfect objects; consider additionally subscribing to CleanerBlock on the Workshop.\
-CleanerBlock (basic): https://steamcommunity.com/sharedfiles/filedetails/?id=2967684892 \
-DeepCleanerBlock EX: https://steamcommunity.com/sharedfiles/filedetails/?id=3588725959
 
 `Nickname`\
 A nickname used instead of your Steam display name.\
