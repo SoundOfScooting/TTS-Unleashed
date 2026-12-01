@@ -180,6 +180,7 @@ abstract class Command
 	protected virtual bool IsStub => false;
 	protected abstract void OnInvoke();
 
+	protected static PlayerState Sender => PlayerManager.Instance.MyPlayerState();
 	protected static ChatMessageType Tab { get; private set; }
 	protected static string Rest;
 
@@ -213,8 +214,7 @@ abstract class Command
 			Log("Invalid arguments!", Main.ErrorColour);
 			return;
 		}
-		var plural = Usages is [_] ? "Usage" : "Usages";
-		Log($"Invalid arguments! {plural}:", Main.ErrorColour);
+		Log($"Invalid arguments! Usage{(Usages is [_] ? "" : "s")}:", Main.ErrorColour);
 		foreach (var usage in Usages)
 			Log($"{usage}");
 	}
@@ -228,7 +228,7 @@ abstract class Command
 		if (str is ['!', ..])
 			return str;
 
-		var label = char.ToUpper(str[0], CultureInfo.InvariantCulture) + str[1..].ToLowerInvariant();
+		var label = str[..1].ToUpperInvariant() + str[1..].ToLowerInvariant();
 		if (label == "Gray")
 			label = Colour.GreyLabel;
 		if (Colour.IsColourLabel(label))

@@ -193,10 +193,6 @@ sealed class UZContextualStash : UZMonoBehaviour
 		}
 	}
 
-	public static readonly Lua.Variable LuaAllColors = new(
-		nameof(LuaAllColors),
-		$"{ Lua.Table(Colour.AllPlayerLabels) }"
-	);
 	public static readonly Lua.Variable LuaAllHandZonePlayers = new(
 		nameof(LuaAllHandZonePlayers),
 		$$"""
@@ -235,7 +231,7 @@ sealed class UZContextualStash : UZMonoBehaviour
 		$"""
 		function (obj, temp)
 			if not obj or obj.isDestroyed() then return end
-			obj.attachHider({ LuaTempStashHiderID }, true, { LuaAllColors })
+			obj.attachHider({ LuaTempStashHiderID }, true, Player.getColors())
 			if temp == false then return end
 
 			local function removeHider()
