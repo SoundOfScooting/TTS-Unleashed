@@ -18,7 +18,7 @@ static class PointerX
 			}
 			if (Network.IsClient)
 			{
-				@this.RPC(RPCTarget.Server, @this.SetMaterialID, matID);
+				@this.RPC(RPCTarget.Server, SetMaterialID, matID);
 				return;
 			}
 			foreach (var npo in @this.GetSelectedNPOs())

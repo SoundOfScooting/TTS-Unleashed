@@ -47,7 +47,7 @@ static class NetPhysObjectX
 			if (Network.IsClient)
 			{
 				if (API.HostModded)
-					@this.RPC(RPCTarget.Server, @this.ChangeHeldTiltRotationIndex, tiltRotationDelta, touchId);
+					@this.RPC(RPCTarget.Server, ChangeHeldTiltRotationIndex, tiltRotationDelta, touchId);
 				return;
 			}
 			var action = tiltRotationDelta switch
