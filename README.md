@@ -250,6 +250,9 @@ One of: `Default`, `Thanksgiving`, `Christmas`, `Halloween`, `Random`, `All`
 `Initial Player Color` *(default `White`)*\
 The initial player color after server creation, or `Choose`/`Dialog` to open the color selection UI/dialog window.
 
+`Initial Player Color On Connect` *(default `false`)*\
+Automatically pick a color on joining a server. Uses same color as "Initial Player color".
+
 `Initial Background` *(default `Random`)*\
 The initial background after server creation, or `Random`.
 
