@@ -31,7 +31,7 @@ static class ServerSetup
 		Default     = false,
 		Description =
 			"""
-			Makes you automatically pick a color on joining a server (same color as used on Initial Player Color)
+			Automatically pick a color on joining a server. Uses same color as "Initial Player color".
 			""",
 	};
 	[Setting]
