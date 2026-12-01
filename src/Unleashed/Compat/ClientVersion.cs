@@ -42,7 +42,7 @@ static class ClientVersion
 			e = versionNum.Length;
 
 		var clientVersion = new Version(versionNum[s..e]);
-		var hostVersion   = Main.Instance.Info.Metadata.Version;
+		var hostVersion   = new Version(Main.PLUGIN_VERSION);
 		if (clientVersion.Major != hostVersion.Major || clientVersion.Minor != hostVersion.Minor)
 		{
 			Chat.SendChat($"{Main.WarningColour.Hex}{registerName} is running incompatible {Main.PluginColour.RGBHex}{Main.PLUGIN_NAME}[-] version V{clientVersion}.");
