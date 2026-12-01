@@ -88,6 +88,9 @@ sealed class UZCameraHome : UZMonoBehaviour
 		Destroy(GetComponent<UIPointerRotationSnapX>()); // #todo: avoid these kinds of issues
 		GetComponent<UITooltipObject>().Tooltip = "Camera Home";
 		GetComponent<I2.Loc.Localize>().enabled = false; // #loc
+		var button = GetComponent<UIButton>();
+		button.enabled = true;
+		button.isEnabled = true;
 
 		Label = NGUITools.GetChildLabel(gameObject);
 		Label.transform.localPosition = new(0f, -2f, 0f);
