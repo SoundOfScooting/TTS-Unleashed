@@ -1,6 +1,7 @@
 # dev
 
 * Fixed modded version detection
+* Fixed tilt rotation for clients
 <!-- this space intentionally left blank -->
 * Replaced setting `Intercept Lua Virus` with `Block Lua Virus` which has modes `Block And Clean`, `Block Only`, and `Disabled`
 * Added compatibility with DeepCleanerBlock EX: https://steamcommunity.com/sharedfiles/filedetails/?id=3588725959
