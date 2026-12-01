@@ -80,7 +80,7 @@ static class Debug
 	// [HarmonyPatch(typeof(NetworkUI), nameof(NetworkUI.SetSpecificPlayerName))]
 	// static void NetworkUISetSpecificPlayerNamePostfix(NetworkUI __instance, string newName)
 	// {
-	// 	if (!Network.IsServer || __instance.IsHotseat || __instance.playerIDToSet == -1)
+	// 	if (!API.IsServer || __instance.IsHotseat || __instance.playerIDToSet == -1)
 	// 		return;
 
 	// 	var player = PlayerManager.Instance.PlayerStateFromID(__instance.playerIDToSet);

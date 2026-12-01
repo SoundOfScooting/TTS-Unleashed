@@ -87,7 +87,7 @@ sealed class UZContextualStash : UZMonoBehaviour
 		=> Contextual.Check(gameObject, CheckContextual);
 	bool CheckContextual()
 	{
-		if (!Network.IsAdmin) // #compat
+		if (!API.IsAdmin) // #compat
 			return false;
 
 		var player = LuaGlobal.Instance.GlobalPlayer.GetPlayer(Network.ID);

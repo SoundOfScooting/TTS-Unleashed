@@ -100,11 +100,11 @@ public static class Commands
 				return;
 			if (Rest is [_, ..] message)
 			{
-				if (ExpectPermission(Network.IsServer, $"for argument <{nameof(message)}>"))
+				if (ExpectPermission(API.IsServer, $"for argument <{nameof(message)}>"))
 					KickPlayerWithMessage(player, message);
 				return;
 			}
-			if (ExpectPermission(Network.IsAdmin))
+			if (ExpectPermission(API.IsAdmin))
 				PlayerManager.Instance.KickThisPlayer(player.Name);
 		}
 	}
@@ -122,11 +122,11 @@ public static class Commands
 				return;
 			if (Rest is [_, ..] message)
 			{
-				if (ExpectPermission(Network.IsServer))
+				if (ExpectPermission(API.IsServer))
 					KickPlayerWithMessage(player, message, true);
 				return;
 			}
-			if (ExpectPermission(Network.IsServer))
+			if (ExpectPermission(API.IsServer))
 				PlayerManager.Instance.BanThisPlayer(player.Name);
 		}
 	}
@@ -141,7 +141,7 @@ public static class Commands
 		protected override void OnInvoke()
 		{
 			if (ExpectPlayer(out PlayerState player, $"<{nameof(player)}>"))
-			if (ExpectPermission(Network.IsAdmin))
+			if (ExpectPermission(API.IsAdmin))
 				PlayerManager.Instance.PromoteThisPlayer(player.Name);
 		}
 	}
@@ -170,7 +170,7 @@ public static class Commands
 
 			var status = player.Muted;
 			if (ExpectToggle(ref status, !status, $"({nameof(status)})"))
-			if (ExpectPermission(Network.IsAdmin))
+			if (ExpectPermission(API.IsAdmin))
 				PlayerManager.Instance.RPC(RPCTarget.All, PlayerManager.Instance.RPCMute, player.ID, status);
 		}
 	}
@@ -185,7 +185,7 @@ public static class Commands
 		protected override void OnInvoke()
 		{
 			if (ExpectRest())
-			if (ExpectPermission(Network.IsAdmin))
+			if (ExpectPermission(API.IsAdmin))
 				LuaGlobal.Instance.RPCExecuteScript(Rest);
 		}
 	}
@@ -264,7 +264,7 @@ public static class Commands
 					Log($"<{nameof_arg2}> is already occupied!", Main.ErrorColour);
 					return;
 				}
-				if (ExpectPermission(Network.IsAdmin))
+				if (ExpectPermission(API.IsAdmin))
 					Lua.Execute(
 						$"""
 						local temp = { temp }
@@ -287,7 +287,7 @@ public static class Commands
 					Log($"<{nameof_arg2}> is blocked by {Colour.WhiteLabel}!", Main.ErrorColour);
 					return;
 				}
-				if (ExpectPermission(Network.IsAdmin))
+				if (ExpectPermission(API.IsAdmin))
 					Lua.Execute(
 						$"""
 						local temp = { temp }
@@ -309,7 +309,7 @@ public static class Commands
 			}
 			if ((player.ID == Network.ID) && (PermissionsOptions.Options.ChangeColor || (color == "Grey")))
 				NetworkUI.Instance.ClientRequestColor(color);
-			else if (ExpectPermission(Network.IsAdmin))
+			else if (ExpectPermission(API.IsAdmin))
 				NetworkUI.Instance.CheckColor(color, player.ID);
 		}
 	}

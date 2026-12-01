@@ -13,7 +13,7 @@ static class Custom
 			x => x.MatchLdfld(() => NetworkUI.__instance().GUIContextualCustom),
 			x => x.MatchCall(() => Network.IsServer)
 		);
-		c.Prev.OperandAsGetter = () => Network.IsAdmin;
+		c.Prev.OperandAsGetter = () => API.IsAdmin;
 	}
 
 	[HarmonyILManipulator]
@@ -34,13 +34,13 @@ static class Custom
 		c.GotoNext(MoveType.Before,
 			x => x.MatchCall(() => Network.IsServer)
 		);
-		c.Next.OperandAsGetter = () => Network.IsAdmin;
+		c.Next.OperandAsGetter = () => API.IsAdmin;
 	}
 	// #generic
 	[HarmonyPrefix]
 	[HarmonyPatch(typeof(UICustomObject<MonoBehaviour>), nameof(UICustomObject<>.CheckUpdateMatchingCustomObjects))]
 	static bool CheckUpdateMatchingCustomObjectsPrefix()
-		=> Network.IsServer;
+		=> API.IsServer;
 
 	[HarmonyPrefix]
 	[HarmonyPatch(typeof(UICustomAssetbundle), nameof(UICustomAssetbundle.Import))]

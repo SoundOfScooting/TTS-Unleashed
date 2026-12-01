@@ -21,8 +21,8 @@ sealed record class Usage(string Syntax, string Desc = null, Perm Perm = Perm.No
 {
 	bool IsPermitted => Perm switch
 	{
-		Perm.Admin  => Network.IsAdmin,
-		Perm.Server => Network.IsServer,
+		Perm.Admin  => API.IsAdmin,
+		Perm.Server => API.IsServer,
 		_  => true,
 	};
 	public bool IsVisible(bool flagAll)

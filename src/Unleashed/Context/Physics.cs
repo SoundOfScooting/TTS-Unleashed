@@ -13,8 +13,8 @@ static class Physics
 			x => x.MatchLdfld(() => NetworkUI.__instance().GUIContextualPhysics),
 			x => x.MatchCall(() => Network.IsServer)
 		);
-		// c.Prev.OperandAsGetter = () => Network.IsAdmin;
-		c.EmitDelegate(bool(bool isServer) => Network.IsAdmin || PermissionsOptions.Options.Contextual);
+		// c.Prev.OperandAsGetter = () => API.IsAdmin;
+		c.EmitDelegate(bool(bool isServer) => API.IsAdmin || PermissionsOptions.Options.Contextual);
 	}
 }
 

@@ -19,12 +19,12 @@ class GUIEndTurnX : UZMonoBehaviour
 		c.GotoNext(MoveType.Before,
 			x => x.MatchCall(() => Network.IsServer)
 		);
-		c.Next.OperandAsGetter = () => Network.IsAdmin;
+		c.Next.OperandAsGetter = () => API.IsAdmin;
 	}
 
 	void OnAltClick()
 	{
-		if (!Network.IsAdmin && !Turns.Instance.TurnsState.PassTurns)
+		if (!API.IsAdmin && !Turns.Instance.TurnsState.PassTurns)
 			return;
 		Turns.Instance.TurnsState.Reverse ^= true;
 			UICamera.SpoofOnClick(gameObject);
@@ -43,7 +43,7 @@ sealed class UIStarTurnX : GUIEndTurnX
 	[HarmonyPatch(typeof(UIStarTurn), nameof(UIStarTurn.OnClick))]
 	static bool OnClickReplace()
 	{
-		if (Network.IsAdmin)
+		if (API.IsAdmin)
 			Turns.Instance.GUIEndTurn();
 		return false;
 	}

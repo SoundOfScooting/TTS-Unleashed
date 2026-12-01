@@ -37,7 +37,7 @@ sealed class UZContextualEphemeral : UZMonoBehaviour
 		=> Contextual.Check(gameObject, CheckContextual);
 	bool CheckContextual()
 	{
-		if (!Network.IsServer)
+		if (!API.IsServer)
 			return false;
 		GetComponent<UIToggle>().value = Pointer.MyPointer.InfoObject.GetNPO().Ephemeral;
 		return true;
