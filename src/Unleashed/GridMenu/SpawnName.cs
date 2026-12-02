@@ -11,7 +11,7 @@ static class SpawnName
 	static bool SpawnNamePrefix(GameMode __instance, string ObjectName, Vector3 SpawnPos, bool bLocalSpawn, ref GameObject __result)
 	{
 		// #gold
-		if (!bLocalSpawn && Network.IsClient)
+		if (!bLocalSpawn && API.IsClient)
 			return true;
 
 		var parts = ObjectName.Split(['/'], StringSplitOptions.RemoveEmptyEntries);

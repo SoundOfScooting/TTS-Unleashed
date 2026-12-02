@@ -30,7 +30,7 @@ static class Tables
 						// 	Chat.LogError("You must supply a custom image URL.");
 						// 	return;
 						// }
-						if (Network.IsAdmin)
+						if (API.IsAdmin)
 							Lua.Execute(
 								$"""
 								Tables.setTable    ({ tableName });

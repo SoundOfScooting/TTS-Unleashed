@@ -100,11 +100,11 @@ public static class Commands
 				return;
 			if (Rest is [_, ..] message)
 			{
-				if (ExpectPermission(Network.IsServer, $"for argument <{nameof(message)}>"))
+				if (ExpectPermission(API.IsServer, $"for argument <{nameof(message)}>"))
 					KickPlayerWithMessage(player, message);
 				return;
 			}
-			if (ExpectPermission(Network.IsAdmin))
+			if (ExpectPermission(API.IsAdmin))
 				PlayerManager.Instance.KickThisPlayer(player.Name);
 		}
 	}
@@ -122,11 +122,11 @@ public static class Commands
 				return;
 			if (Rest is [_, ..] message)
 			{
-				if (ExpectPermission(Network.IsServer))
+				if (ExpectPermission(API.IsServer))
 					KickPlayerWithMessage(player, message, true);
 				return;
 			}
-			if (ExpectPermission(Network.IsServer))
+			if (ExpectPermission(API.IsServer))
 				PlayerManager.Instance.BanThisPlayer(player.Name);
 		}
 	}
@@ -141,7 +141,7 @@ public static class Commands
 		protected override void OnInvoke()
 		{
 			if (ExpectPlayer(out PlayerState player, $"<{nameof(player)}>"))
-			if (ExpectPermission(Network.IsAdmin))
+			if (ExpectPermission(API.IsAdmin))
 				PlayerManager.Instance.PromoteThisPlayer(player.Name);
 		}
 	}
@@ -169,8 +169,8 @@ public static class Commands
 			}
 
 			var status = player.Muted;
-			if (ExpectToggle(ref status, !status, $"({nameof(status)})"))
-			if (ExpectPermission(Network.IsAdmin))
+			if (ExpectToggle(ref status, !status, $"<{nameof(status)}>"))
+			if (ExpectPermission(API.IsAdmin))
 				PlayerManager.Instance.RPC(RPCTarget.All, PlayerManager.Instance.RPCMute, player.ID, status);
 		}
 	}
@@ -185,7 +185,7 @@ public static class Commands
 		protected override void OnInvoke()
 		{
 			if (ExpectRest())
-			if (ExpectPermission(Network.IsAdmin))
+			if (ExpectPermission(API.IsAdmin))
 				LuaGlobal.Instance.RPCExecuteScript(Rest);
 		}
 	}
@@ -206,7 +206,7 @@ public static class Commands
 		];
 		protected override void OnInvoke()
 		{
-			var player = PlayerManager.Instance.MyPlayerState();
+			var player = Sender;
 
 			var flagSwap  = Match("-s");
 			var flagForce = flagSwap || Match("-f");
@@ -221,7 +221,7 @@ public static class Commands
 			var arg2 = Bite();
 			if (arg2.Text is [_, ..])
 			{
-				if (!ExpectPlayer(out player, $"({nameof(player)})", arg1))
+				if (!ExpectPlayer(out player, $"<{nameof(player)}>", arg1))
 					return;
 				arg1 = arg2;
 			}
@@ -264,7 +264,7 @@ public static class Commands
 					Log($"<{nameof_arg2}> is already occupied!", Main.ErrorColour);
 					return;
 				}
-				if (ExpectPermission(Network.IsAdmin))
+				if (ExpectPermission(API.IsAdmin))
 					Lua.Execute(
 						$"""
 						local temp = { temp }
@@ -287,7 +287,7 @@ public static class Commands
 					Log($"<{nameof_arg2}> is blocked by {Colour.WhiteLabel}!", Main.ErrorColour);
 					return;
 				}
-				if (ExpectPermission(Network.IsAdmin))
+				if (ExpectPermission(API.IsAdmin))
 					Lua.Execute(
 						$"""
 						local temp = { temp }
@@ -307,10 +307,230 @@ public static class Commands
 				Log($"<{nameof(player)}> is already <{nameof_arg2}>!", Main.ErrorColour);
 				return;
 			}
-			if ((player.ID == Network.ID) && (PermissionsOptions.Options.ChangeColor || (color == "Grey")))
+			if (player.ID == Network.ID && (PermissionsOptions.Options.ChangeColor || color == "Grey"))
 				NetworkUI.Instance.ClientRequestColor(color);
-			else if (ExpectPermission(Network.IsAdmin))
+			else if (ExpectPermission(API.IsAdmin))
 				NetworkUI.Instance.CheckColor(color, player.ID);
+		}
+	}
+
+	[Command]
+	sealed class CommandRandom : Command.Dispatch
+	{
+		protected override List<Alias> Aliases => field ??= [
+			new(this, "/random"), new(this, "/r"), new(this, "/roll"),
+			new(this, "/rc", "color"),
+			new(this, "/rp", "player"),
+			new(this, "/ri", "int"),
+		];
+		protected override List<Usage> Usages => field ??=
+		[
+			new(Syntax: $"{Primary} [color|player|int] ..."),
+			new(Syntax: $"{Primary} (count=1)D<faces> (list)", Desc: "Rolls dice and sums them"),
+		];
+
+		public static T RandomOf<T>(T[] values)
+			=> values[UnityEngine.Random.Range(0, values.Length)];
+		public static T RandomOf<T>(IList<T> values)
+			=> values[UnityEngine.Random.Range(0, values.Count)];
+		public static void PrintToAll(string line, Colour? color = null)
+		{
+			var _color = color ?? Colour.White;
+			if (API.IsServer)
+			{
+				Chat.SendChat(line, _color);
+				return;
+			}
+			if (API.IsAdmin)
+			{
+				Lua.Execute(
+					$"""
+					printToAll({ line }, Color[{ _color.Label }])
+					"""
+				);
+				return;
+			}
+			Chat.SendChatMessage($"{ _color.Hex }{line}[-]");
+			return;
+		}
+
+		protected override void OnInvoke()
+		{
+			if (Bite().Text is not {} dice)
+			{
+				LogUsageError();
+				return;
+			}
+			var diceArgs = dice.Split('D', 'd');
+			if (diceArgs.Length is < 1 or > 2)
+			{
+				LogUsageError();
+				return;
+			}
+			var count = 1;
+			if (diceArgs[0] is [_, ..])
+			if (!int.TryParse(diceArgs[0], out count))
+			{
+				Log($"Invalid <{nameof(count)}>!", Main.ErrorColour);
+				return;
+			}
+
+			if (!int.TryParse(diceArgs[1], out var faces))
+			{
+				Log($"Invalid <{nameof(faces)}>!", Main.ErrorColour);
+				return;
+			}
+
+			var list = count <= 100;
+			if (Bite().Text is {} argList)
+			if (!bool.TryParse(argList, out list))
+			{
+				Log($"Invalid <{nameof(list)}>!", Main.ErrorColour);
+				return;
+			}
+
+			List<int> rolls = [];
+			var total = 0;
+			for (var i = 0; i < count; i++)
+			{
+				var die = UnityEngine.Random.Range(1, faces);
+				total += die;
+				if (list)
+					rolls.Add(die);
+			}
+			PrintToAll(
+				$"{Sender.Name} has rolled {count}D{faces}.",
+				Sender.Color
+			);
+			if (list)
+				PrintToAll($"Rolls: {rolls.Join(delimiter: " + ")}");
+			PrintToAll($"Total: {total}");
+		}
+
+		[Command]
+		sealed class SubcommandColor : Command
+		{
+			protected override List<Alias> Aliases => field ??= [ new(this, "color") ];
+			protected override List<Usage> Usages  => field ??= [
+				new(Syntax: Primary, Desc: "Picks a random color"),
+			];
+			protected override void OnInvoke()
+			{
+				var color = RandomOf(Colour.AllPlayerColours);
+				PrintToAll(
+					$"{Sender.Name} has chosen a random color.",
+					Sender.Color
+				);
+				PrintToAll(
+					$"Chosen: {color.Label}",
+					color
+				);
+			}
+		}
+		[Command]
+		sealed class SubcommandPlayer : Command
+		{
+			protected override List<Alias> Aliases => field ??= [ new(this, "player") ];
+			protected override List<Usage> Usages  => field ??= [
+				new(Syntax: Primary, Desc: "Picks a random player"),
+			];
+			protected override void OnInvoke()
+			{
+				var player = RandomOf(PlayerManager.Instance.PlayersList);
+				PrintToAll(
+					$"{Sender.Name} has chosen a random player.",
+					Sender.Color
+				);
+				PrintToAll(
+					$"Chosen: ${player.Name}",
+					player.Color
+				);
+			}
+		}
+
+		[Command]
+		sealed class SubcommandChoice : Command
+		{
+			protected override List<Alias> Aliases => field ??= [ new(this, "choice") ];
+			protected override List<Usage> Usages  => field ??= [
+				new(Syntax: $"{Primary} <choices...>", Desc: "Picks a random choice from a list"),
+			];
+			protected override void OnInvoke()
+			{
+				List<string> choices = [];
+				while (Bite().Text is {} arg)
+					choices.Add(arg);
+
+				var choice = RandomOf(choices);
+				var list = "";
+				foreach (var (i,v) in choices.Index())
+				{
+					var sep = "";
+					if (choices.Count > 2)
+						sep = ",";
+					if (i == choices.Count)
+						sep += " or";
+					sep += " ";
+
+					var quot = "";
+					if (v.Contains(' '))
+						quot = "'";
+					list += sep + quot + v + quot;
+				}
+
+				PrintToAll(
+					$"{Sender.Name} has made a random choice.",
+					Sender.Color
+				);
+				PrintToAll($"Options: {list}");
+				PrintToAll($"Chosen: {choice}");
+			}
+		}
+
+		[Command]
+		sealed class SubcommandInteger : Command
+		{
+			protected override List<Alias> Aliases => field ??= [ new(this, "int") ];
+			protected override List<Usage> Usages  => field ??= [
+				new(Syntax: $"{Primary} (min=1) <max>", Desc: "Picks a random integer, min and max inclusive"),
+			];
+			protected override void OnInvoke()
+			{
+				var arg1 = Bite();
+				if (arg1.Text is null or [])
+				{
+					LogUsageError();
+					return;
+				}
+				if (!int.TryParse(arg1.Text, out var min))
+				{
+					Log($"Invalid <{nameof(min)}>!", Main.ErrorColour);
+					return;
+				}
+
+				int max;
+				var arg2 = Bite();
+				if (arg2.Text is null or [])
+					(min, max) = (1, min);
+				else if (!int.TryParse(arg2.Text, out max))
+				{
+					Log($"Invalid <{nameof(max)}>!", Main.ErrorColour);
+					return;
+				}
+				if (max < min)
+				{
+					Log($"Invalid range!", Main.ErrorColour);
+					return;
+				}
+
+				var choice = UnityEngine.Random.Range(min, max+1);
+				PrintToAll(
+					$"{Sender.Name} has chosen a random integer.",
+					Sender.Color
+				);
+				PrintToAll($"Range: >= { min }, <= { max }");
+				PrintToAll($"Chosen: {choice}");
+			}
 		}
 	}
 

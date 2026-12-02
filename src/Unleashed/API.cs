@@ -1,3 +1,5 @@
+using Unleashed.Settings;
+
 namespace Unleashed;
 
 static class API
@@ -9,15 +11,48 @@ static class API
 #else
 		false;
 #endif
-	public const bool DEBUG_COMPAT =
-#if DEBUG_COMPAT
-#warning DEBUG_COMPAT=1
-		true;
-#else
-		false;
-#endif
 
-	public static bool IsServer   => !DEBUG_COMPAT && Network.IsServer;
-	public static bool HostModded => !DEBUG_COMPAT && PlayerManager.Instance.HostPlayerState().IsModded;
+	[PowerSetting]
+	static readonly DebugSetting<Level> APILevel = new()
+	{
+		Key     = "API Level",
+		Default = Level.Default,
+	};
+	enum Level
+	{
+		Default, Server, Admin, Client,
+	}
+	[PowerSetting]
+	static readonly DebugSetting<ModdedState> APIHostModded = new()
+	{
+		Key     = "API Host Modded",
+		Default = ModdedState.Default,
+	};
+	enum ModdedState
+	{
+		Default, Modded, Vanilla,
+	}
+
+	public static bool IsServer => APILevel.Value switch
+	{
+		Level.Default => Network.IsServer,
+		Level.Server  => true,
+		_ => false,
+	};
+	public static bool IsAdmin => APILevel.Value switch
+	{
+		Level.Default => Network.IsAdmin,
+		Level.Server  => true,
+		Level.Admin   => true,
+		_ => false,
+	};
+	public static bool IsClient => !IsServer;
+
+	public static bool HostModded => APIHostModded.Value switch
+	{
+		ModdedState.Default => PlayerManager.Instance.HostPlayerState().IsModded,
+		ModdedState.Modded  => true,
+		_ => false,
+	};
 }
 

@@ -79,7 +79,7 @@ sealed class UIColorSelectionX : UZMonoBehaviour
 		){
 			restartTooltip = false;
 			tooltip.ChangeTooltip(originalTooltip);
-			if (!UZCameraHome.NeedToPickHome && Network.IsAdmin)
+			if (!UZCameraHome.NeedToPickHome && API.IsAdmin)
 			{
 				if (zInput.GetButton(Inputs.Shift))
 					tooltip.ChangeTooltip("[SWAP]\n"  + tooltip.Tooltip);
@@ -98,7 +98,7 @@ sealed class UIColorSelectionX : UZMonoBehaviour
 			UZCameraHome.Current = Enum.Parse<UZCameraHome.Home>(__instance.label);
 			return false;
 		}
-		if (!Network.IsAdmin ||
+		if (!API.IsAdmin ||
 			!zInput.GetButton(Inputs.Ctrl) && !zInput.GetButton(Inputs.Shift) ||
 			!PlayerManager.Instance.ColourInUse(__instance.label)
 		) return true;
@@ -127,7 +127,7 @@ sealed class UIColorSelectionX : UZMonoBehaviour
 		const bool DEBUG_TEST = false;
 		static bool Permitted(string label)
 			=> !DEBUG_TEST && (
-				(label == Colour.GreyLabel) || Network.IsAdmin ||
+				(label == Colour.GreyLabel) || API.IsAdmin ||
 				((label != Colour.BlackLabel) && PermissionsOptions.Options.ChangeColor)
 			);
 		static bool Available(string label)
@@ -137,7 +137,7 @@ sealed class UIColorSelectionX : UZMonoBehaviour
 			if (NetworkUI.Instance.IsHotseat && label == Colour.GreyLabel)
 				return false;
 			return !PlayerManager.Instance.ColourInUse(label) || (
-				Network.IsAdmin &&
+				API.IsAdmin &&
 				(zInput.GetButton(Inputs.Ctrl) || zInput.GetButton(Inputs.Shift)) &&
 				(label != PlayerManager.Instance.ColourLabelFromID(Network.ToID(UIColorSelection.id)))
 			);

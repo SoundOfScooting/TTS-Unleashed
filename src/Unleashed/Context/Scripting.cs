@@ -36,7 +36,7 @@ sealed class UZContextualGuid : UZMonoBehaviour
 	void OnAltClick()
 	{
 		_ = this;
-		if (!Network.IsServer)
+		if (!API.IsServer)
 			return;
 		UIDialog.ShowInput(
 			$"Enter GUID for {Pointer.MyPointer.InfoObject}",

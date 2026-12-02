@@ -208,6 +208,17 @@ Supports any string starting with `!` as an invalid color.\
 **Admin-only:** `/color -s (player) <seated>` *(new)*\
 Swaps the colors of two players.
 
+`/random (count=1)D<faces> (list)` (alias: `/roll`, `/r`) *(new)*\
+Rolls dice and sums them.\
+`/random color` (alias: `/rc`) *(new)*\
+Picks a random color.\
+`/random player` (alias: `/rp`) *(new)*\
+Picks a random player.\
+`/random choice <choices...>` *(new)*\
+Picks a random choice from a list.\
+`/random int (min=1) <max>` (alias: `/ri`) *(new)*\
+Picks a random integer, min and max inclusive.
+
 `/<color> <message>` *(unchanged)*\
 Whispers the player on this color.\
 `/whisper|w <recipient> <message>` *(new)*\

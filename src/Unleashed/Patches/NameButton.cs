@@ -60,7 +60,7 @@ sealed class UINameButtonX : UZMonoBehaviour
 		var items = @base.PopupList.items;
 		items.Clear();
 
-		if (isExtra && Network.IsAdmin)
+		if (isExtra && API.IsAdmin)
 		{
 			if (Turns.Instance.TurnsState.Enable)
 			{
@@ -75,19 +75,19 @@ sealed class UINameButtonX : UZMonoBehaviour
 		{
 			if (Turns.Instance.TurnsState.PassTurns && (isHotseat || Turns.Instance.IsTurn()))
 				items.Add("Pass Turn");
-			else if (!isHotseat && Network.IsAdmin)
+			else if (!isHotseat && API.IsAdmin)
 				items.Add("Set Turn");
 		}
 
-		if (Network.IsAdmin || isOwnButton)
+		if (API.IsAdmin || isOwnButton)
 			items.Add("Change Color");
-		if (Network.IsAdmin || PermissionsOptions.Options.ChangeTeam)
+		if (API.IsAdmin || PermissionsOptions.Options.ChangeTeam)
 			items.Add("Change Team");
 
 		if (DebugChangeName.Value || (isHotseat && isOwnButton))
 			items.Add("Change Name");
 
-		if (isExtra && (Network.IsAdmin || isOwnButton))
+		if (isExtra && (API.IsAdmin || isOwnButton))
 			items.Add(PlayerManager.Instance.IsBlinded(@base.id)
 				? "Unblindfold"
 				: "Blindfold"
@@ -96,12 +96,12 @@ sealed class UINameButtonX : UZMonoBehaviour
 			? "Unmute"
 			: "Mute"
 		);
-		if (Network.IsAdmin && !isHotseat)
+		if (API.IsAdmin && !isHotseat)
 		{
 			items.Add("Server Mute");
 			items.Add("Server Unmute");
 		}
-		if (Network.IsAdmin && !PlayerManager.Instance.IsHost(@base.id) && !isHotseat)
+		if (API.IsAdmin && !PlayerManager.Instance.IsHost(@base.id) && !isHotseat)
 		{
 			items.Add(PlayerManager.Instance.IsPromoted(@base.id)
 				? "Demote"
@@ -109,7 +109,7 @@ sealed class UINameButtonX : UZMonoBehaviour
 			);
 			items.Add("Kick");
 		}
-		if (Network.IsServer && !isHotseat && !isOwnButton)
+		if (API.IsServer && !isHotseat && !isOwnButton)
 		{
 			items.Add("Ban");
 			items.Add("Give Host");
@@ -198,7 +198,7 @@ sealed class UINameButtonX : UZMonoBehaviour
 	[HarmonyPatch(typeof(PlayerManager), nameof(PlayerManager.SetBlindfoldForPlayer))]
 	static bool SetBlindfoldForPlayerPrefix(int id, bool blind)
 	{
-		if (API.IsServer || !Network.IsAdmin)
+		if (API.IsServer || !API.IsAdmin)
 			return true;
 		Lua.Execute(
 			$"""
@@ -215,7 +215,7 @@ sealed class UINameButtonX : UZMonoBehaviour
 	[HarmonyPatch(typeof(PlayerManager), nameof(PlayerManager.PromoteThisPlayer))]
 	static bool PromoteThisPlayerPrefix(string name)
 	{
-		if (API.IsServer || !Network.IsAdmin)
+		if (API.IsServer || !API.IsAdmin)
 			return true;
 		var id = PlayerManager.Instance.IDFromName(name);
 		Lua.Execute(
@@ -232,7 +232,7 @@ sealed class UINameButtonX : UZMonoBehaviour
 	[HarmonyPatch(typeof(PlayerManager), nameof(PlayerManager.KickThisPlayer))]
 	static bool KickThisPlayerPrefix(string name)
 	{
-		if (API.IsServer || !Network.IsAdmin)
+		if (API.IsServer || !API.IsAdmin)
 			return true;
 		var id = PlayerManager.Instance.IDFromName(name);
 		Lua.Execute(

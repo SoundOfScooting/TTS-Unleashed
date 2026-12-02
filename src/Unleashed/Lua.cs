@@ -177,7 +177,7 @@ public readonly record struct Lua(string Text)
 			=> Append(
 				value is null ? (Lua) "nil" :
 				Import(
-					NetworkUI.Instance.IsHotseat
+					Patches.Offline.Singleplayer // #audit: just always do this
 					? (Template) $"""Player.getPlayers()[{ 1+PlayerManager.Instance.PlayersList.IndexOf(value) }]"""
 					: (Template) $"""{ GetPlayerBySteamID }({ value.SteamID })"""
 				)
