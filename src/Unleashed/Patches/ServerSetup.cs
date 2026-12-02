@@ -31,7 +31,7 @@ static class ServerSetup
 		Default     = false,
 		Description =
 			"""
-			Automatically pick a color on joining a server. Uses same color as "Initial Player color".
+			Automatically switch to the Initial Player Color after joining a server.
 			""",
 	};
 	[Setting]
@@ -93,31 +93,38 @@ static class ServerSetup
 		[Description("Random++")]
 		RandomPlusPlus = -1,
 	}
+
 	[ModuleInitializer]
 	internal static void ModuleInitializer()
 		=> Events.OnStartConnected += OnStartConnected;
 	static void OnStartConnected()
 	{
-		PlayerState seated = null;
-		string      color  = null;
-		if (InitialColour.Value != Colour.GreyLabel)
-			seated = PlayerManager.Instance.PlayersList.Find(seated => seated.ColorLabel == color);
-		if (!Network.IsServer && InitialColourOnConnect.Value && seated is null)
+		if (Network.IsClient && InitialColourOnConnect.Value)
+			SelectInitialColour();
+	}
+
+	static void SelectInitialColour()
+	{
+		switch (InitialColour.Value)
 		{
-			switch (InitialColour.Value)
-			{
-				case "Choose":
-					break;
-				case "Dialog":
-					NetworkUI.Instance.bNeedToPickColour = false;
-					UIColorSelection.ShowDialog();
-					break;
-				default:
+			case "Choose":
+				NetworkUI.Instance.bNeedToPickColour = true;
+				break;
+			case "Dialog":
+				NetworkUI.Instance.bNeedToPickColour = false;
+				UIColorSelection.ShowDialog();
+				break;
+			case Colour.GreyLabel:
+				NetworkUI.Instance.bNeedToPickColour = false;
+				break;
+			default:
+				NetworkUI.Instance.bNeedToPickColour = true; // if in use
+				if (!PlayerManager.Instance.ColourInUse(InitialColour.Value))
 					NetworkUI.Instance.ClientRequestColor(InitialColour.Value);
-					break;
-			}
+				break;
 		}
 	}
+
 	[HarmonyILManipulator]
 	[HarmonyPatch(typeof(NetworkUI), nameof(NetworkUI.ServerInitialized))]
 	static void ServerInitializedIL(ILContext il)
@@ -187,22 +194,7 @@ static class ServerSetup
 		c.MoveAfterLabels();
 		c.RemoveRange(2);
 		c.EmitDelegate(
-			void(NetworkUI __instance) =>
-			{
-				switch (InitialColour.Value)
-				{
-					case "Choose":
-						__instance.GUIChangeColor();
-						break;
-					case "Dialog":
-						__instance.bNeedToPickColour = false;
-						UIColorSelection.ShowDialog();
-						break;
-					default:
-						__instance.ClientRequestColor(InitialColour.Value);
-						break;
-				}
-			}
+			void(NetworkUI __instance) => SelectInitialColour()
 		);
 	}
 }
