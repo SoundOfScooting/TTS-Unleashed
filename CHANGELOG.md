@@ -6,7 +6,7 @@
 <!-- this space intentionally left blank -->
 * Added command `/random`
 <!-- this space intentionally left blank -->
-* Added setting `Initial Player Color On Connect` (by @cheebunger)
+* Added setting `Initial Player Color On Connect` ([#2](https://github.com/SoundOfScooting/TTS-Unleashed/pull/2) by [@cheebunger](https://github.com/cheebunger))
 * Replaced setting `Intercept Lua Virus` with `Block Lua Virus` which has modes `Block And Clean`, `Block Only`, and `Disabled`
 * Added compatibility with DeepCleanerBlock EX: https://steamcommunity.com/sharedfiles/filedetails/?id=3588725959
 

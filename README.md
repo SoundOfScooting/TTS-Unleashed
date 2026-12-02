@@ -303,7 +303,7 @@ Best used when 'Help' is bound to `/`.
 `Block Lua Virus` *(default `Block and Clean`)*\
 Host-only: Blocks the "tcejbo gninwapS" and similar Lua viruses before they spread.\
 Set to Block and Clean to also disinfect objects.\
-One of: `BlockAndClean`, `BlockOnly`, `Disabled`\
+One of: `Block and Clean`, `Block Only`, `Disabled`\
 Alternatively, consider subscribing to CleanerBlock on the Workshop:\
 CleanerBlock (basic): https://steamcommunity.com/sharedfiles/filedetails/?id=2967684892 \
 DeepCleanerBlock EX: https://steamcommunity.com/sharedfiles/filedetails/?id=3588725959
