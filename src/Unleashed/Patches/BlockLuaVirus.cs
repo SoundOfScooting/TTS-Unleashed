@@ -128,11 +128,14 @@ static class BlockLuaVirus
 	static bool ExecuteScriptPrefix(LuaBase __instance, string script)
 	{
 		if (TryDisinfect(script, false) is (true, _))
+		{
 			Chat.SendChat(
 				$"{Main.PluginColour.RGBHex}{Main.PLUGIN_NAME}[-]: Blocked infected script {__instance.GetScriptName()}",
 				Main.ErrorColour
 			);
-		return false;
+			return false;
+		}
+		return true;
 	}
 }
 
