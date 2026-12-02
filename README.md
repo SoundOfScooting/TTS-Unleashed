@@ -255,7 +255,7 @@ The color of the cursor on the main menu.
 
 `Menu Holiday`\
 The holiday logo that appears on the main menu.\
-One of: `Default`, `Thanksgiving`, `Christmas`, `Halloween`, `Random`, `All`
+One of: `Default`, `Thanksgiving`, `Christmas`, `Halloween`, `Random`, `None`, `All`
 
 ### Section [Setup]
 
