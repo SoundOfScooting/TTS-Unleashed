@@ -6,6 +6,7 @@
 <!-- this space intentionally left blank -->
 * Added command `/random`
 <!-- this space intentionally left blank -->
+* Added setting `Initial Player Color On Connect` (by @cheebunger)
 * Replaced setting `Intercept Lua Virus` with `Block Lua Virus` which has modes `Block And Clean`, `Block Only`, and `Disabled`
 * Added compatibility with DeepCleanerBlock EX: https://steamcommunity.com/sharedfiles/filedetails/?id=3588725959
 

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using BepInEx.Configuration;
 using Unleashed.Settings;
+using System.Runtime.CompilerServices;
 
 namespace Unleashed.Patches;
 
@@ -20,6 +21,17 @@ static class ServerSetup
 		Description =
 			"""
 			The initial player color after server creation, or Choose/Dialog to open the color selection UI/dialog window.
+			""",
+	};
+	[Setting]
+	static readonly Setting<bool> InitialColourOnConnect = new()
+	{
+		Section     = Section.Setup,
+		Key         = "Initial Player Color On Connect",
+		Default     = false,
+		Description =
+			"""
+			Automatically switch to the Initial Player Color after joining a server.
 			""",
 	};
 	[Setting]
@@ -80,6 +92,37 @@ static class ServerSetup
 		RandomPlus = -2,
 		[Description("Random++")]
 		RandomPlusPlus = -1,
+	}
+
+	[ModuleInitializer]
+	internal static void ModuleInitializer()
+		=> Events.OnStartConnected += OnStartConnected;
+	static void OnStartConnected()
+	{
+		if (Network.IsClient && InitialColourOnConnect.Value)
+			SelectInitialColour();
+	}
+
+	static void SelectInitialColour()
+	{
+		switch (InitialColour.Value)
+		{
+			case "Choose":
+				NetworkUI.Instance.bNeedToPickColour = true;
+				break;
+			case "Dialog":
+				NetworkUI.Instance.bNeedToPickColour = false;
+				UIColorSelection.ShowDialog();
+				break;
+			case Colour.GreyLabel:
+				NetworkUI.Instance.bNeedToPickColour = false;
+				break;
+			default:
+				NetworkUI.Instance.bNeedToPickColour = true; // if in use
+				if (!PlayerManager.Instance.ColourInUse(InitialColour.Value))
+					NetworkUI.Instance.ClientRequestColor(InitialColour.Value);
+				break;
+		}
 	}
 
 	[HarmonyILManipulator]
@@ -151,23 +194,7 @@ static class ServerSetup
 		c.MoveAfterLabels();
 		c.RemoveRange(2);
 		c.EmitDelegate(
-			void(NetworkUI __instance) =>
-			{
-				switch (InitialColour.Value)
-				{
-					case "Choose":
-						__instance.GUIChangeColor();
-						break;
-					case "Dialog":
-						__instance.bNeedToPickColour = false;
-						UIColorSelection.ShowDialog();
-						break;
-					default:
-						__instance.ClientRequestColor(InitialColour.Value);
-						break;
-				}
-			}
+			void(NetworkUI __instance) => SelectInitialColour()
 		);
 	}
 }
-
