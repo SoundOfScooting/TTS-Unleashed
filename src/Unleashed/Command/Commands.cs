@@ -492,27 +492,31 @@ public static class Commands
 		{
 			protected override List<Alias> Aliases => field ??= [ new(this, "int") ];
 			protected override List<Usage> Usages  => field ??= [
+				new(Syntax: $"{Primary} <min>-<max>"),
 				new(Syntax: $"{Primary} (min=1) <max>", Desc: "Picks a random integer, min and max inclusive"),
 			];
 			protected override void OnInvoke()
 			{
-				var arg1 = Bite();
-				if (arg1.Text is null or [])
+				int max;
+				string arg1, arg2 = null;
+				arg1 = Bite().Text;
+				if (arg1 is null or [])
 				{
 					LogUsageError();
 					return;
 				}
-				if (!int.TryParse(arg1.Text, out var min))
+				if (arg1.Split('-') is [[_, ..] a1, [_, ..] a2])
+					(arg1, arg2) = (a1, a2);
+				if (!int.TryParse(arg1, out var min))
 				{
 					Log($"Invalid <{nameof(min)}>!", Main.ErrorColour);
 					return;
 				}
 
-				int max;
-				var arg2 = Bite();
-				if (arg2.Text is null or [])
+				arg2 ??= Bite().Text;
+				if (arg2 is null or [])
 					(min, max) = (1, min);
-				else if (!int.TryParse(arg2.Text, out max))
+				else if (!int.TryParse(arg2, out max))
 				{
 					Log($"Invalid <{nameof(max)}>!", Main.ErrorColour);
 					return;
@@ -528,7 +532,7 @@ public static class Commands
 					$"{Sender.Name} has chosen a random integer.",
 					Sender.Color
 				);
-				PrintToAll($"Range: >= { min }, <= { max }");
+				PrintToAll($"Range: {min}-{max}");
 				PrintToAll($"Chosen: {choice}");
 			}
 		}

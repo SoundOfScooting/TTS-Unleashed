@@ -216,7 +216,8 @@ Picks a random color.\
 Picks a random player.\
 `/random choice <choices...>` *(new)*\
 Picks a random choice from a list.\
-`/random int (min=1) <max>` (alias: `/ri`) *(new)*\
+`/random int <min>-<max>` (alias: `/ri`) *(new)*\
+`/random int (min=1) <max>`\
 Picks a random integer, min and max inclusive.
 
 `/<color> <message>` *(unchanged)*\
