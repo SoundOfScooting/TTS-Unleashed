@@ -49,7 +49,7 @@ static class MenuHoliday
 			__instance.Holidays[UnityEngine.Random.Range(0, __instance.Holidays.Count)]
 				.Target.SetActive(true);
 		else if (Enabled.Value == Value.None)
-			return true;
+			return false;
 		else foreach (var holiday in __instance.Holidays)
 			holiday.Target.SetActive(
 				Enabled.Value == Value.All ||
