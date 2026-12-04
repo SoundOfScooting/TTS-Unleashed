@@ -71,7 +71,6 @@ static class Message
 					s = e;
 					continue;
 
-				// #idea: allow outside quote?
 				case ('\\', {}) when (msg.Length - e) > 1:
 					text += msg[s..e++];
 					s = e;

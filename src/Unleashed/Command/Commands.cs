@@ -325,7 +325,7 @@ public static class Commands
 		];
 		protected override List<Usage> Usages => field ??=
 		[
-			new(Syntax: $"{Primary} [color|player|int] ..."),
+			new(Syntax: $"{Primary} [coin|color|player|int] ..."),
 			new(Syntax: $"{Primary} (count=1)D<faces> (list)", Desc: "Rolls dice and sums them"),
 		];
 
@@ -408,6 +408,27 @@ public static class Commands
 		}
 
 		[Command]
+		sealed class SubcommandCoin : Command
+		{
+			protected override List<Alias> Aliases => field ??= [
+				new(this, "coin"), new(this, "flip"),
+			];
+			protected override List<Usage> Usages  => field ??= [
+				new(Syntax: Primary, Desc: "Flips a coin"),
+			];
+			protected override void OnInvoke()
+			{
+				PrintToAll(
+					$"{Sender.Name} has flipped a coin.",
+					Sender.Color
+				);
+				PrintToAll(
+					$"Result: {(UnityEngine.Random.Range(0, 2) == 0 ? "Heads" : "Tails")}"
+				);
+			}
+		}
+
+		[Command]
 		sealed class SubcommandColor : Command
 		{
 			protected override List<Alias> Aliases => field ??= [ new(this, "color") ];
@@ -442,7 +463,7 @@ public static class Commands
 					Sender.Color
 				);
 				PrintToAll(
-					$"Chosen: ${player.Name}",
+					$"Chosen: {player.Name}",
 					player.Color
 				);
 			}

@@ -74,7 +74,6 @@ static class ConfigFileX
 			OrphanedEntries.Remove(pair.Key);
 			return true;
 		}
-		// #todo: reverse patch?
 		public ConfigEntry<T> BindX<T>(ConfigDefinition definition, T defaultValue, ConfigDescription description)
 		{
 			if (!TomlTypeConverter.CanConvert(typeof(T)))

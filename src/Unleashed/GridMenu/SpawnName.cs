@@ -10,7 +10,6 @@ static class SpawnName
 	[HarmonyPatch(typeof(GameMode), nameof(GameMode.SpawnName))]
 	static bool SpawnNamePrefix(GameMode __instance, string ObjectName, Vector3 SpawnPos, bool bLocalSpawn, ref GameObject __result)
 	{
-		// #gold
 		if (!bLocalSpawn && API.IsClient)
 			return true;
 

@@ -1,10 +1,11 @@
-# dev
+# v0.4.1
 
 * Fixed modded version detection
 * Fixed Camera Home for clients
 * Fixed tilt rotation for clients
 <!-- this space intentionally left blank -->
 * Added command `/random`
+* Fixed long single chat line not scrolling to the right
 <!-- this space intentionally left blank -->
 * Added `None` option to `Menu Holiday` ([#3](https://github.com/SoundOfScooting/TTS-Unleashed/pull/3) by [@cheebunger](https://github.com/cheebunger))
 * Added setting `Initial Player Color On Connect` ([#2](https://github.com/SoundOfScooting/TTS-Unleashed/pull/2) by [@cheebunger](https://github.com/cheebunger))
@@ -24,6 +25,7 @@
 * Added ability to change GUID to object context
 <!-- this space intentionally left blank -->
 * Fixed commands being case-sensitive
+* Added multiline chat
 <!-- * Re-added Herobrine -->
 
 # v0.3.0

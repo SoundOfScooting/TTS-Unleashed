@@ -51,7 +51,6 @@ sealed class UZContextualEphemeral : UZMonoBehaviour
 			Pointer.MyPointer.Ephemeral(GetComponent<UIToggle>().value);
 		}
 	}
-	// #idea: copy-paste? (Persistent doesn't transfer either)
 
 	[HarmonyILManipulator]
 	[HarmonyPatch(typeof(ManagerPhysicsObject), nameof(ManagerPhysicsObject.CurrentState))]

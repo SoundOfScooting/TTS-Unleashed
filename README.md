@@ -173,6 +173,8 @@ This is useful when combined with `Toggles` -> `Persistent`, which prevents an o
 
 ## Chat
 
+*(new)* The chat textbox supports inserting multiple lines by pressing Ctrl + Enter. It currently only displays the first line.
+
 ### Commands
 
 Command arguments that contain spaces must be wrapped in `"` or `'`, which are escaped by `\`.\
@@ -296,7 +298,7 @@ Flicking an object when not the host no longer requires two clicks *(previously 
 **BUG:** This allows you to try *(and fail)* to flick objects that you are prevented from selecting by Lua scripts.
 
 `Enable Fast Commands` *(default `true`)*\
-When shift is not held down, the 'Help' control instead starts typing a command in chat.\
+When Shift is not held down, the 'Help' control instead starts typing a command in chat.\
 Best used when 'Help' is bound to `/`.
 
 ### Section [Misc]

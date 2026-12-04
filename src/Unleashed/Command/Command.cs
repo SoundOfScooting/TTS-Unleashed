@@ -350,7 +350,6 @@ abstract class Command
 		if (!arg.Quoted && arg.Text is [ '#', .. var strId ])
 			return ExpectPlayerFromID(out player, param, strId);
 
-		// #todo: want invalid colors to be quotable?
 		if (!arg.Quoted && ParseLabel(arg.Text) is {} label)
 			return ExpectPlayerFromLabel(out player, param, label);
 
