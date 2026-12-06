@@ -1,34 +1,24 @@
-using System.Runtime.CompilerServices;
+namespace Unleashed.Patches;
 
-namespace Unleashed.Context;
-
-static class Invite
+[HarmonyPatch]
+sealed class UZInviteFriendsX : UZMonoBehaviour
 {
-	[ModuleInitializer]
-	internal static void ModuleInitializer()
-		=> Events.OnStartConnected += OnStartConnected;
-	static void OnStartConnected()
-	{
-		NetworkUI.Instance.GUIConnected
-			.transform.Find("# Names/Name Grid/999 Invite")
-			.GetOrAddComponent<UZInvite>();
-	}
-}
-
-sealed class UZInvite : UZMonoBehaviour
-{
+	[HarmonyPostfix]
+	[HarmonyPatch(typeof(UIInviteFriends), nameof(UIInviteFriends.Start))]
+	static void StartPostfix(UIInviteFriends __instance)
+		=> __instance.GetOrAddComponent<UZInviteFriendsX>();
 	void OnAltClick()
 	{
 		_ = this;
 		UIDialog.ShowInput(
-			$"Enter Steam ID for user to invite",
+			"Enter Steam ID for user to invite",
 
 			leftButtonText: "OK",
 			leftButtonFunc: input =>
 			{
 				if (input is not [_, ..])
 					return;
-				SteamLobbyManager.Instance.InviteToLobby(SteamManager.StringToSteamID(input));
+				Main.Catch(() => SteamLobbyManager.Instance.InviteToLobby(SteamManager.StringToSteamID(input)));
 			},
 			rightButtonText: "Cancel",
 			rightButtonFunc: null
