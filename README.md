@@ -89,6 +89,10 @@ If you hold Shift/Ctrl when clicking `Change Color` on yourself, you will remain
 **Admin-only:** *(new)* `Server Mute` and `Server Unmute` are available on all players.\
 **NOTE:** If you are the host, `Mute`/`Unmute` now only apply client-side only like they do for clients.
 
+## Invite Friends
+
+*(new)* Right click to invite a player by Steam ID *(for some reason)*.
+
 ## Color selection
 
 **Admin-only:** The color Black can be chosen in the UI *(formerly host-only, but could be bypassed using the system console)*.

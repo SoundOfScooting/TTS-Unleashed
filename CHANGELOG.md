@@ -1,3 +1,7 @@
+# dev
+
+* Added right click to invite by Steam ID ([#4](https://github.com/SoundOfScooting/TTS-Unleashed/pull/4) by [@cheebunger](https://github.com/cheebunger))
+
 # v0.4.1
 
 * Fixed modded version detection

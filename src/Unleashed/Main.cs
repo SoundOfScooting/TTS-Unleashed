@@ -53,12 +53,16 @@ public sealed class Main : BaseUnityPlugin
 		}
 		catch (Exception e)
 		{
-			Log.LogError(e);
-			Chat.LogError(e.ToString(), tab, false);
+			Caught(e);
 			if (rethrow)
 				throw;
 			return default;
 		}
+	}
+	public static void Caught(Exception e, ChatMessageType tab = ChatMessageType.Game)
+	{
+		Log.LogError(e);
+		Chat.LogError(e.ToString(), tab, false);
 	}
 
 	static string loadErrors;
