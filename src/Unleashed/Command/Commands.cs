@@ -418,12 +418,13 @@ public static class Commands
 			];
 			protected override void OnInvoke()
 			{
+				var choice = UnityEngine.Random.Range(0, 2) == 0 ? "Heads" : "Tails";
 				PrintToAll(
 					$"{Sender.Name} has flipped a coin.",
 					Sender.Color
 				);
 				PrintToAll(
-					$"Result: {(UnityEngine.Random.Range(0, 2) == 0 ? "Heads" : "Tails")}"
+					$"Result: {choice}"
 				);
 			}
 		}
@@ -481,24 +482,30 @@ public static class Commands
 				List<string> choices = [];
 				while (Bite().Text is {} arg)
 					choices.Add(arg);
+				if (choices is [])
+				{
+					Log("Invalid arguments!", Main.ErrorColour);
+					return;
+				}
 
 				var choice = RandomOf(choices);
 				var list = "";
 				foreach (var (i,v) in choices.Index())
 				{
 					var sep = "";
-					if (choices.Count > 2)
-						sep = ",";
-					if (i == choices.Count)
-						sep += " or";
-					sep += " ";
-
+					if (i > 0)
+					{
+						if (choices.Count > 2)
+							sep = ",";
+						if (i == choices.Count)
+							sep += " or";
+						sep += " ";
+					}
 					var quot = "";
 					if (v.Contains(' '))
 						quot = "'";
 					list += sep + quot + v + quot;
 				}
-
 				PrintToAll(
 					$"{Sender.Name} has made a random choice.",
 					Sender.Color
